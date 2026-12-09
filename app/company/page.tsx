@@ -1,5 +1,6 @@
 import { BadgeCheck, FolderKanban, MessagesSquare, Network, RefreshCw, Video, Wrench } from "lucide-react";
 import { BreadcrumbStructuredData } from "@/app/components/BreadcrumbStructuredData";
+import { ClientTeams } from "@/app/components/sections/ClientTeams";
 import { CtaBand } from "@/app/components/sections/CtaBand";
 import { IconTiles } from "@/app/components/sections/IconTiles";
 import { Locations } from "@/app/components/sections/Locations";
@@ -105,6 +106,7 @@ export default function CompanyPage() {
 
       <Locations />
       <SecurityTrust />
+      <ClientTeams />
       <CtaBand heading="Work with a team that stays after launch." text="Meet the team, ask your questions and see if we're the right fit." />
     </main>
   );

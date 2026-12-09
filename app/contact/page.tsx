@@ -1,6 +1,7 @@
 import { Mail, Phone } from "lucide-react";
 import { BreadcrumbStructuredData } from "@/app/components/BreadcrumbStructuredData";
 import BookingCalendar from "@/app/components/BookingCalendar";
+import { ClientTeams } from "@/app/components/sections/ClientTeams";
 import { PageHero } from "@/app/components/sections/PageHero";
 import { Reveal } from "@/app/components/sections/Reveal";
 import { SecurityTrust } from "@/app/components/sections/SecurityTrust";
@@ -49,7 +50,7 @@ export default function ContactPage() {
           <div className={styles.layout}>
             <ContactForm serviceOptions={contactServiceOptions} />
 
-            <aside className={styles.aside} aria-label="Contact information">
+            <div className={styles.aside}>
               <div>
                 <h3 className={styles.cardTitle}>Contact information</h3>
                 <a className={styles.contactLink} href={contactPhone.href}>
@@ -62,8 +63,9 @@ export default function ContactPage() {
                 </a>
               </div>
               <SecurityTrust variant="compact" />
-            </aside>
+            </div>
           </div>
+          <ClientTeams variant="compact" />
         </Reveal>
       </section>
 

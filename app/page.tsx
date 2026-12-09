@@ -7,6 +7,7 @@ import { HomeIntegrations } from "@/app/components/home/HomeIntegrations";
 import { HomeServices } from "@/app/components/home/HomeServices";
 import { TechStrip } from "@/app/components/home/TechStrip";
 import { HeroVideo } from "@/app/components/home/HeroVideo";
+import { ClientTeams } from "@/app/components/sections/ClientTeams";
 import { CtaBand } from "@/app/components/sections/CtaBand";
 import { createPageMetadata } from "@/app/lib/metadata";
 import styles from "./home.module.css";
@@ -36,6 +37,8 @@ export default function Home() {
         </div>
       </div>
     </section>
+
+    <ClientTeams />
 
     <TechStrip />
 
