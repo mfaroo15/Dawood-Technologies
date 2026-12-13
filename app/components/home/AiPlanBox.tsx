@@ -1,9 +1,9 @@
 "use client";
 
-import type { FormEvent } from "react";
+import type { FormEvent, KeyboardEvent } from "react";
 import { useEffect, useId, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { ArrowRight, BarChart3, Boxes, FileText, Megaphone, MessageCircle, Sparkles, Wallet, type LucideIcon } from "lucide-react";
+import { ArrowUp, BarChart3, Boxes, FileText, Megaphone, MessageCircle, Sparkles, Wallet, type LucideIcon } from "lucide-react";
 import { saveProblem } from "@/app/lib/ai-problem";
 import styles from "./AiPlanBox.module.css";
 
@@ -19,8 +19,7 @@ const problems: { icon: LucideIcon; label: string; text: string }[] = [
 
 const thinking = ["Reading your problem…", "Matching the right AI agents…", "Writing your plan…"];
 
-type State =
-  | { kind: "idle" }
+type Reply =
   | { kind: "loading" }
   | { kind: "plan"; steps: string[] }
   | { kind: "offline" }
@@ -30,143 +29,164 @@ export function AiPlanBox() {
   const id = useId();
   const router = useRouter();
   const input = useRef<HTMLTextAreaElement>(null);
-  const [problem, setProblem] = useState("");
+  const [draft, setDraft] = useState("");
+  const [asked, setAsked] = useState("");
   const [error, setError] = useState("");
-  const [state, setState] = useState<State>({ kind: "idle" });
+  const [reply, setReply] = useState<Reply | null>(null);
   const [stage, setStage] = useState(0);
   const [shown, setShown] = useState(0);
   const [hint, setHint] = useState(0);
 
-  // Rotating example in the empty box, so visitors see what kind of problem to type.
+  // Rotating example in the empty message bar, so visitors see they can type their own problem.
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const timer = window.setInterval(() => setHint((value) => (value + 1) % problems.length), 3500);
     return () => window.clearInterval(timer);
   }, []);
 
-  // While waiting: step through the "thinking" lines.
   useEffect(() => {
-    if (state.kind !== "loading") return;
+    if (reply?.kind !== "loading") return;
     const timer = window.setInterval(() => setStage((value) => Math.min(value + 1, thinking.length - 1)), 900);
     return () => window.clearInterval(timer);
-  }, [state.kind]);
+  }, [reply?.kind]);
 
-  // Reveal the plan one step at a time.
+  // Reveal the plan one step at a time, as if it is being written.
   useEffect(() => {
-    if (state.kind !== "plan") return;
+    if (reply?.kind !== "plan") return;
+    const total = reply.steps.length;
     const instant = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const timer = window.setInterval(() => setShown((value) => {
-      if (value >= state.steps.length) { window.clearInterval(timer); return value; }
-      return instant ? state.steps.length : value + 1;
+      if (value >= total) { window.clearInterval(timer); return value; }
+      return instant ? total : value + 1;
     }), instant ? 0 : 450);
     return () => window.clearInterval(timer);
-  }, [state]);
+  }, [reply]);
 
   async function ask(text: string, website = "") {
     if (text.length < 10) { setError("Describe your problem in a sentence or two."); input.current?.focus(); return; }
     setError("");
+    setAsked(text);
+    setDraft("");
     setStage(0);
     setShown(0);
-    setState({ kind: "loading" });
+    setReply({ kind: "loading" });
     try {
       const response = await fetch("/api/ai-plan", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ problem: text, website }) });
-      const data = (await response.json()) as { steps?: string[]; fallback?: boolean; notBusiness?: boolean; error?: string };
-      if (data.steps?.length) setState({ kind: "plan", steps: data.steps });
-      else if (data.notBusiness) setState({ kind: "message", text: "I can only help with business problems. Tell me what slows your business down." });
-      else if (data.error === "rate") setState({ kind: "message", text: "You've asked a few times already. Tell us about it directly and we'll reply personally." });
-      else setState({ kind: "offline" });
+      const data = (await response.json()) as { steps?: string[]; notBusiness?: boolean; error?: string };
+      if (data.steps?.length) setReply({ kind: "plan", steps: data.steps });
+      else if (data.notBusiness) setReply({ kind: "message", text: "I can only help with business problems. Tell me what slows your business down." });
+      else if (data.error === "rate") setReply({ kind: "message", text: "You've asked a few times already. Send it to our team and we'll reply personally." });
+      else setReply({ kind: "offline" });
     } catch {
-      setState({ kind: "offline" });
+      setReply({ kind: "offline" });
     }
   }
 
   function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    void ask(problem.trim(), (new FormData(event.currentTarget).get("website") as string) ?? "");
+    void ask(draft.trim(), (new FormData(event.currentTarget).get("website") as string) ?? "");
   }
 
-  function pick(text: string) {
-    setProblem(text);
-    void ask(text);
+  function onKeyDown(event: KeyboardEvent<HTMLTextAreaElement>) {
+    if (event.key === "Enter" && !event.shiftKey) {
+      event.preventDefault();
+      event.currentTarget.form?.requestSubmit();
+    }
   }
 
   function toContact() {
-    saveProblem(problem.trim());
+    saveProblem(asked);
     router.push("/contact#inquiry");
   }
 
-  const busy = state.kind === "loading";
+  const busy = reply?.kind === "loading";
 
   return (
-    <div className={styles.box}>
-      <div className={styles.head}>
-        <p className={styles.badge}><span className={styles.live} aria-hidden="true" />AI planner · online</p>
-        <p className={styles.lang}>English, Urdu or Roman Urdu</p>
-      </div>
-      <form className={styles.form} onSubmit={onSubmit} noValidate>
-        <label className={styles.label} htmlFor={`${id}-problem`}>What slows your business down?</label>
-        <textarea
-          ref={input}
-          id={`${id}-problem`}
-          className={styles.input}
-          rows={3}
-          maxLength={600}
-          value={problem}
-          placeholder={problems[hint].text}
-          aria-describedby={error ? `${id}-error` : undefined}
-          aria-invalid={error ? true : undefined}
-          onChange={(event) => { setProblem(event.target.value); if (error) setError(""); }}
-        />
-        <input className={styles.trap} type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" />
-        {error ? <p className={styles.error} id={`${id}-error`}>{error}</p> : null}
-        <div className={styles.submitRow} data-wa-avoid>
-          <button className={styles.submit} type="submit" disabled={busy}>
-            <Sparkles aria-hidden="true" size={16} /> Get my AI plan <ArrowRight aria-hidden="true" size={16} />
-          </button>
+    <div className={styles.frame}>
+      <div className={styles.box}>
+        <div className={styles.head}>
+          <span className={styles.avatar} aria-hidden="true"><Sparkles size={18} /></span>
+          <div className={styles.who}>
+            <p className={styles.name}>Dawood AI planner</p>
+            <p className={styles.status}><span className={styles.live} aria-hidden="true" />Online · English, Urdu or Roman Urdu</p>
+          </div>
         </div>
-      </form>
 
-      <div className={styles.output} aria-live="polite">
-        {busy ? (
-          <div className={styles.thinking}>
-            <span className={styles.dots} aria-hidden="true"><span /><span /><span /></span>
-            {thinking[stage]}
+        <div className={styles.chat} aria-live="polite">
+          <div className={styles.botRow}>
+            <p className={styles.bot}>Assalam o Alaikum! Tell me what slows your business down, and I&apos;ll write you an AI plan in seconds.</p>
           </div>
-        ) : null}
-        {state.kind === "plan" ? (
-          <div className={styles.plan}>
-            <p className={styles.planTitle}><Sparkles aria-hidden="true" size={15} /> Your AI plan</p>
-            <ol className={styles.steps}>
-              {state.steps.map((step, index) => <li key={step} className={index < shown ? styles.stepIn : styles.stepWait}>{step}</li>)}
-            </ol>
-            <div className={styles.planActions} data-wa-avoid>
-              <button type="button" className={styles.book} onClick={toContact}>Book a 20-min call</button>
-              <span className={styles.note}>AI-generated starting point. We confirm the details with you.</span>
-            </div>
-          </div>
-        ) : null}
-        {state.kind === "offline" || state.kind === "message" ? (
-          <div className={styles.plan}>
-            <p className={styles.offline}>{state.kind === "message" ? state.text : "Our AI planner is busy right now. Send us your problem and we'll reply personally."}</p>
-            <div className={styles.planActions} data-wa-avoid>
-              <button type="button" className={styles.book} onClick={toContact}>Send it to our team</button>
-            </div>
-          </div>
-        ) : null}
-      </div>
 
-      <div className={styles.common}>
-        <p className={styles.commonTitle}>Or pick a common problem</p>
-        <ul className={styles.problems}>
-          {problems.map(({ icon: Icon, label, text }) => (
-            <li key={label}>
-              <button type="button" className={styles.problem} onClick={() => pick(text)} disabled={busy}>
-                <span className={styles.problemIcon}><Icon aria-hidden="true" size={16} /></span>
-                {label}
-              </button>
-            </li>
-          ))}
-        </ul>
+          {!reply ? (
+            <ul className={styles.chips} aria-label="Common problems" data-wa-avoid>
+              {problems.map(({ icon: Icon, label, text }) => (
+                <li key={label}>
+                  <button type="button" className={styles.chip} onClick={() => void ask(text)}>
+                    <Icon aria-hidden="true" size={15} /> {label}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          ) : null}
+
+          {reply ? <div className={styles.userRow}><p className={styles.user}>{asked}</p></div> : null}
+
+          {busy ? (
+            <div className={styles.botRow}>
+              <p className={styles.bot}><span className={styles.dots} aria-hidden="true"><span /><span /><span /></span> {thinking[stage]}</p>
+            </div>
+          ) : null}
+
+          {reply?.kind === "plan" ? (
+            <div className={styles.botRow}>
+              <div className={`${styles.bot} ${styles.plan}`}>
+                <p className={styles.planTitle}><Sparkles aria-hidden="true" size={15} /> Your AI plan</p>
+                <ol className={styles.steps}>
+                  {reply.steps.map((step, index) => <li key={step} className={index < shown ? styles.stepIn : styles.stepWait}>{step}</li>)}
+                </ol>
+                <div className={styles.actions}>
+                  <button type="button" className={styles.book} onClick={toContact}>Book a 20-min call</button>
+                  <button type="button" className={styles.again} onClick={() => { setReply(null); input.current?.focus(); }}>Ask another</button>
+                </div>
+                <p className={styles.note}>AI-generated starting point. We confirm the details with you.</p>
+              </div>
+            </div>
+          ) : null}
+
+          {reply?.kind === "offline" || reply?.kind === "message" ? (
+            <div className={styles.botRow}>
+              <div className={styles.bot}>
+                <p className={styles.botText}>{reply.kind === "message" ? reply.text : "I'm busy right now. Send your problem to our team and they'll reply personally."}</p>
+                <div className={styles.actions}>
+                  <button type="button" className={styles.book} onClick={toContact}>Send it to our team</button>
+                  <button type="button" className={styles.again} onClick={() => setReply(null)}>Try again</button>
+                </div>
+              </div>
+            </div>
+          ) : null}
+        </div>
+
+        <form className={styles.composer} onSubmit={onSubmit} noValidate data-wa-avoid>
+          <label className="visually-hidden" htmlFor={`${id}-problem`}>Describe what slows your business down</label>
+          <textarea
+            ref={input}
+            id={`${id}-problem`}
+            className={styles.input}
+            rows={2}
+            maxLength={600}
+            value={draft}
+            placeholder={`Type your problem… e.g. ${problems[hint].label}`}
+            aria-describedby={error ? `${id}-error` : undefined}
+            aria-invalid={error ? true : undefined}
+            onChange={(event) => { setDraft(event.target.value); if (error) setError(""); }}
+            onKeyDown={onKeyDown}
+          />
+          <input className={styles.trap} type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" />
+          <button className={styles.send} type="submit" disabled={busy} aria-label="Get my AI plan">
+            <ArrowUp aria-hidden="true" size={20} strokeWidth={2.5} />
+          </button>
+        </form>
+        {error ? <p className={styles.error} id={`${id}-error`}>{error}</p> : null}
       </div>
     </div>
   );
