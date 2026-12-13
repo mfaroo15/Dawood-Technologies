@@ -1,11 +1,13 @@
 import { MapPin } from "lucide-react";
+import { SitarayLockup } from "@/app/components/brand/SitarayLogo";
 import styles from "./ClientTeams.module.css";
 
-// Client names are shown as text wordmarks in the site's own heading font, not as company logos.
+// Client names are text wordmarks in the site's heading font. Sitaray shows its own mark (we designed its store).
 const clients = [
-  { name: "Yay Nuts", city: "New York", tone: "yayNuts" },
-  { name: "Synergico", city: "Karachi", tone: "synergico" },
-  { name: "National Foods", city: "Karachi", tone: "nationalFoods" },
+  { name: "Yay Nuts", city: "New York", tone: "yayNuts", logo: false },
+  { name: "Synergico", city: "Karachi", tone: "synergico", logo: false },
+  { name: "National Foods", city: "Karachi", tone: "nationalFoods", logo: false },
+  { name: "Sitaray", city: "Karachi", tone: "sitaray", logo: true },
 ] as const;
 
 function ClientPanel() {
@@ -13,7 +15,13 @@ function ClientPanel() {
     <ul className={styles.panel}>
       {clients.map((client) => (
         <li key={client.name} className={styles.cell}>
-          <p className={`${styles.name} ${styles[client.tone]}`}>{client.name}</p>
+          {client.logo ? (
+            <p className={`${styles.name} ${styles.logoName} ${styles[client.tone]}`}>
+              <SitarayLockup className={styles.lockup} markClassName={styles.mark} wordClassName={styles.word} />
+            </p>
+          ) : (
+            <p className={`${styles.name} ${styles[client.tone]}`}>{client.name}</p>
+          )}
           <p className={styles.pill}>
             <MapPin aria-hidden="true" size={14} strokeWidth={2} className={styles.pin} />
             <span className="visually-hidden">Location: </span>

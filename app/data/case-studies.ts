@@ -1,6 +1,6 @@
 import { Bell, Check, LineChart, Lock, type LucideIcon } from "lucide-react";
 
-export type CaseStudySlug = "rcc-pipe-manufacturer" | "commodities-trader";
+export type CaseStudySlug = "sitaray" | "rcc-pipe-manufacturer" | "commodities-trader";
 
 export type CaseStudy = {
   slug: CaseStudySlug;
@@ -10,13 +10,44 @@ export type CaseStudy = {
   chips: string[];
   /** Listed under "What we built" on the case study page. */
   built: string[];
-  visual: "blue" | "green";
+  visual: "blue" | "green" | "store";
   metaTitle: string;
   metaDescription: string;
+  /** Named client studies only. Anonymized studies use the shared status, support and note below. */
+  client?: string;
+  featured?: boolean;
+  status?: string;
+  support?: string;
+  note?: string;
+  external?: { href: string; label: string };
+  gallery?: { src: string; alt: string }[];
 };
 
-// Anonymized: these pages name neither business.
+// Sitaray is named with the client's permission. The other two are anonymized: their pages name neither business.
 export const caseStudies: CaseStudy[] = [
+  {
+    slug: "sitaray",
+    client: "Sitaray",
+    featured: true,
+    label: "E-commerce · Karachi",
+    title: "Shopify online store for Sitaray, a Karachi clothing brand",
+    text: "We designed and built Sitaray's online store on Shopify: a custom theme with an editorial look, shop-by-shade collections, product pages with sizes, and a checkout set up for cash on delivery, bank transfer and QR payments.",
+    chips: ["Shopify", "Custom theme", "E-commerce", "Responsive", "Payments setup"],
+    built: ["Custom Shopify theme", "Homepage and lookbook", "Shop by shade", "Collections", "Product pages with sizes", "Custom orders page", "Cart and checkout", "COD, bank transfer and QR", "Delivery and exchange settings", "Store handover and admin setup"],
+    visual: "store",
+    status: "Live at shopsitaray.com",
+    support: "The store is owned and run by Sitaray. We stay on as their web partner and keep improving the store as the brand grows.",
+    note: "Product photography by Sitaray.",
+    external: { href: "https://shopsitaray.com", label: "Visit shopsitaray.com" },
+    gallery: [
+      { src: "/work/sitaray/group.webp", alt: "A group wearing Sitaray co-ords in matching shades on a lawn" },
+      { src: "/work/sitaray/lime.webp", alt: "Sitaray co-ord set in a pale lime shade" },
+      { src: "/work/sitaray/coral.webp", alt: "Sitaray kurti and trousers in coral" },
+      { src: "/work/sitaray/tags.webp", alt: "Sitaray swing tags on black and olive garments" },
+    ],
+    metaTitle: "Sitaray Shopify Store Case Study",
+    metaDescription: "How we designed and built Sitaray's Shopify store in Karachi: a custom theme, shop-by-shade collections, product pages with sizes and COD, bank transfer and QR checkout.",
+  },
   {
     slug: "rcc-pipe-manufacturer",
     label: "Manufacturing · Karachi",
@@ -44,6 +75,14 @@ export const caseStudies: CaseStudy[] = [
 export const caseStudyStatus = "In use daily · run and supported by our team";
 export const caseStudySupport = "Our team runs, maintains and improves the systems as the business grows.";
 export const caseStudyNote = "Business names withheld. Screens shown are illustrative.";
+/** Shown under the grid on /work, where named and anonymized studies sit together. */
+export const caseStudyGridNote = "Manufacturing and trading business names withheld; their screens are illustrative.";
+
+export function getCaseStudy(slug: CaseStudySlug): CaseStudy {
+  const study = caseStudies.find((item) => item.slug === slug);
+  if (!study) throw new Error(`Unknown case study: ${slug}`);
+  return study;
+}
 export const caseStudyCta = {
   heading: "Want something like this built for your business?",
   text: "Share what you want to build and we'll show you how we'd approach it.",

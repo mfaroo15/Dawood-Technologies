@@ -6,14 +6,14 @@ import { Reveal } from "@/app/components/sections/Reveal";
 import typography from "@/app/components/sections/typography.module.css";
 import { BuiltByUs } from "@/app/components/work/BuiltByUs";
 import { CaseStudyCard } from "@/app/components/work/CaseStudyCard";
-import { caseStudies, caseStudyNote } from "@/app/data/case-studies";
+import { caseStudies, caseStudyGridNote } from "@/app/data/case-studies";
 import { solutions } from "@/app/data/solutions";
 import { createPageMetadata } from "@/app/lib/metadata";
 import styles from "./work.module.css";
 
 export const metadata = createPageMetadata({
   title: "Our Work and Solutions | Dawood Technologies",
-  description: "Websites, ERP and CRM we have designed, built and continue to operate, plus the PSX Sharia Alerts product and the solutions we build for growing businesses.",
+  description: "E-commerce stores, websites, ERP and CRM we have designed, built and continue to operate, plus the PSX Sharia Alerts product and the solutions we build for growing businesses.",
   path: "/work",
 });
 
@@ -27,7 +27,7 @@ export default function WorkPage() {
         breadcrumb={breadcrumb}
         eyebrow="Our work"
         title="Systems that run real businesses."
-        lead="Websites, ERP and CRM we have designed, built and continue to operate."
+        lead="E-commerce, websites, ERP and CRM we have designed, built and continue to operate."
         pills={[{ id: "case-studies", label: "Case studies" }, { id: "built-by-us", label: "Built by us" }]}
       />
 
@@ -37,7 +37,7 @@ export default function WorkPage() {
           <div className={styles.caseGrid}>
             {caseStudies.map((study) => <CaseStudyCard study={study} key={study.slug} />)}
           </div>
-          <p className={styles.caseNote}>{caseStudyNote}</p>
+          <p className={styles.caseNote}>{caseStudyGridNote}</p>
         </Reveal>
       </section>
 

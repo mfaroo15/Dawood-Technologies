@@ -13,7 +13,9 @@ type Screen = {
   rows: Row[];
 };
 
-const screens: Record<CaseStudy["visual"], Screen> = {
+type DashboardVisual = Exclude<CaseStudy["visual"], "store">;
+
+const screens: Record<DashboardVisual, Screen> = {
   blue: {
     windowTitle: "Operations · Overview",
     nav: [
@@ -93,7 +95,7 @@ function StockTiles() {
 }
 
 // Illustrative software screens built from HTML and SVG, with sample labels and no metrics.
-export function DashboardMock({ visual }: { visual: CaseStudy["visual"] }) {
+export function DashboardMock({ visual }: { visual: DashboardVisual }) {
   const screen = screens[visual];
   return (
     <div className={`${styles.visual} ${styles[visual]}`} aria-hidden="true">

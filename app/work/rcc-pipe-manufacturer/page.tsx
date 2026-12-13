@@ -1,7 +1,7 @@
 import { CaseStudyPage, caseStudyMetadata } from "@/app/components/work/CaseStudyPage";
-import { caseStudies } from "@/app/data/case-studies";
+import { getCaseStudy } from "@/app/data/case-studies";
 
-const study = caseStudies[0];
+const study = getCaseStudy("rcc-pipe-manufacturer");
 
 export const metadata = caseStudyMetadata(study);
 

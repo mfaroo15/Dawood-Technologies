@@ -1,7 +1,7 @@
 import { CaseStudyPage, caseStudyMetadata } from "@/app/components/work/CaseStudyPage";
-import { caseStudies } from "@/app/data/case-studies";
+import { getCaseStudy } from "@/app/data/case-studies";
 
-const study = caseStudies[1];
+const study = getCaseStudy("commodities-trader");
 
 export const metadata = caseStudyMetadata(study);
 
