@@ -16,10 +16,10 @@
 }
 /* The middle stop follows where the hero text ends, not a fixed percentage: the text takes up
    a different share of the screen on each device, and the video stays bright beyond it. */
-.heroOverlay { --hero-text-end: min(calc(max(var(--page-gutter), (100% - var(--container)) / 2) + 660px), 85%); position: absolute; inset: 0; z-index: 1; pointer-events: none; background: radial-gradient(50% 60% at 80% 40%, rgba(124, 156, 255, .16), transparent 70%), linear-gradient(90deg, rgba(7, 9, 15, .9) 0, rgba(7, 9, 15, .82) 55%, rgba(7, 9, 15, .7) 100%); }
+.heroOverlay { --hero-text-end: min(calc(max(var(--page-gutter), (100% - var(--container)) / 2) + 660px), 85%); position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(90deg, rgba(11, 15, 23, .8) 0, rgba(11, 15, 23, .62) var(--hero-text-end), rgba(11, 15, 23, .45) 100%); }
 .heroContent { position: relative; z-index: 2; min-width: 0; padding-block: clamp(64px, 7vw, 96px); }
 .label { display: flex; align-items: center; gap: 12px; }
-.hero .label { color: #b9c8ff; }
+.hero .label { color: #fff; }
 .hero .heroHeading { color: #fff; }
 /* Overlapping grid items reserve the longest word's width throughout the cycle. */
 .hero .heroDescription { color: #fff; }
@@ -37,7 +37,7 @@
 .hero :global(.button:not(.button-primary)):hover { background: rgba(255, 255, 255, .08); border-color: rgba(255, 255, 255, .7); }
 .hero a:focus-visible { outline: 2px solid #83bfff; outline-offset: 3px; }
 @media (max-width: 767px) {
-  .heroOverlay { background: linear-gradient(180deg, rgba(7, 9, 15, .82), rgba(7, 9, 15, .94)); }
+  .heroOverlay { background: linear-gradient(180deg, rgba(11, 15, 23, .66), rgba(11, 15, 23, .9)); }
 }
 .heroHeading {
   max-width: 14ch;
