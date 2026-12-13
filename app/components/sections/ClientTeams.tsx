@@ -4,10 +4,10 @@ import styles from "./ClientTeams.module.css";
 
 // Client names are text wordmarks in the site's heading font. Sitaray shows its own mark (we designed its store).
 const clients = [
-  { name: "Yay Nuts", city: "New York", tone: "yayNuts", logo: false },
-  { name: "Synergico", city: "Karachi", tone: "synergico", logo: false },
-  { name: "National Foods", city: "Karachi", tone: "nationalFoods", logo: false },
-  { name: "Sitaray", city: "Karachi", tone: "sitaray", logo: true },
+  { name: "Yay Nuts", sector: "E‑commerce snack brand", city: "New York", tone: "yayNuts", logo: false },
+  { name: "Synergico", sector: "Energy and petroleum", city: "Karachi", tone: "synergico", logo: false },
+  { name: "National Foods", sector: "Food manufacturer", city: "Karachi", tone: "nationalFoods", logo: false },
+  { name: "Sitaray", sector: "Fashion e‑commerce brand", city: "Karachi", tone: "sitaray", logo: true },
 ] as const;
 
 function ClientPanel() {
@@ -22,6 +22,7 @@ function ClientPanel() {
           ) : (
             <p className={`${styles.name} ${styles[client.tone]}`}>{client.name}</p>
           )}
+          <p className={styles.sector}>{client.sector}</p>
           <p className={styles.pill}>
             <MapPin aria-hidden="true" size={14} strokeWidth={2} className={styles.pin} />
             <span className="visually-hidden">Location: </span>
