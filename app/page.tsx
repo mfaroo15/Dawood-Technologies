@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { ArrowUpRight } from "lucide-react";
 import { ButtonLink } from "@/app/components/ButtonLink";
+import { AiPlanBox } from "@/app/components/home/AiPlanBox";
 import { AiSpotlight } from "@/app/components/home/AiSpotlight";
+import { HomeAgents } from "@/app/components/home/HomeAgents";
 import { HomeExplore } from "@/app/components/home/HomeExplore";
 import { HomeIntegrations } from "@/app/components/home/HomeIntegrations";
 import { HomeServices } from "@/app/components/home/HomeServices";
@@ -12,11 +14,11 @@ import { CtaBand } from "@/app/components/sections/CtaBand";
 import { createPageMetadata } from "@/app/lib/metadata";
 import styles from "./home.module.css";
 
-const homeDescription = "Dawood Technologies provides IT consulting, software development, cloud infrastructure, enterprise networking, automation, and business technology solutions.";
+const homeDescription = "Dawood Technologies deploys AI agents and automation into your orders, sales and operations, builds the custom software, ERP and websites behind them, and runs it all for you.";
 
 export const metadata: Metadata = {
-  ...createPageMetadata({ title: "Dawood Technologies | Digital Engineering & IT Services", description: homeDescription, path: "/" }),
-  title: { absolute: "Dawood Technologies | Digital Engineering & IT Services" },
+  ...createPageMetadata({ title: "Dawood Technologies | AI Agents, Automation & Custom Software", description: homeDescription, path: "/" }),
+  title: { absolute: "Dawood Technologies | AI Agents, Automation & Custom Software" },
 };
 
 export default function Home() {
@@ -25,18 +27,22 @@ export default function Home() {
       <HeroVideo />
       <div className={styles.heroOverlay} aria-hidden="true" />
       <div className={`container ${styles.heroContent}`}>
-        <p className={`kicker ${styles.label}`}>Software · ERP · Cloud · AI</p>
-        <h1 className={styles.heroHeading} id="home-title">
-          <span className={styles.heroLine}>Technology built around</span>{" "}
-          <span className={styles.heroLine}>how businesses <span className="hero-word-rotator" aria-hidden="true"><span>operate.</span><span>connect.</span><span>scale.</span><span>evolve.</span></span><span className="visually-hidden">operate.</span></span>
-        </h1>
-        <p className={styles.heroDescription}>We build websites, custom software, ERP systems and AI assistants, and run the cloud and IT behind them, for businesses worldwide.</p>
-        <div className={styles.actions} data-wa-avoid="children">
-          <ButtonLink href="/services" variant="primary">Explore Our Services <ArrowUpRight size={17} aria-hidden="true" /></ButtonLink>
-          <ButtonLink href="/company" variant="secondary">About Us <ArrowUpRight size={17} aria-hidden="true" /></ButtonLink>
+        <div className={styles.heroCopy}>
+          <p className={`kicker ${styles.label}`}><span className={styles.labelDot} aria-hidden="true" />AI operations partner</p>
+          <h1 className={styles.heroHeading} id="home-title">Your business, running on AI.</h1>
+          <p className={styles.heroDescription}>We deploy AI agents into your orders, sales and operations, build the software around them, then run it all for you every day.</p>
+          <div className={styles.actions} data-wa-avoid="children">
+            <ButtonLink href="/contact" variant="primary">Book a consultation <ArrowUpRight size={17} aria-hidden="true" /></ButtonLink>
+            <ButtonLink href="/work" variant="secondary">See live work <ArrowUpRight size={17} aria-hidden="true" /></ButtonLink>
+          </div>
+        </div>
+        <div className={styles.heroBox}>
+          <AiPlanBox />
         </div>
       </div>
     </section>
+
+    <HomeAgents />
 
     <ClientTeams />
 
@@ -48,6 +54,6 @@ export default function Home() {
     <AiSpotlight />
     <HomeExplore />
 
-    <CtaBand heading="Bring us the business challenge." text="Book a 30-minute call and leave with a clear next step for your project." />
+    <CtaBand heading="We build it. We run it. Monthly." text="Monitoring, fixes and new improvements every month, so your AI and systems keep working. Start with a 30-minute call." button={{ label: "Book a consultation", href: "/contact" }} />
   </main>;
 }

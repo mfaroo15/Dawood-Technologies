@@ -3,6 +3,7 @@
 import type { FormEvent } from "react";
 import { useEffect, useRef, useState } from "react";
 import Script from "next/script";
+import { takeProblem } from "@/app/lib/ai-problem";
 import styles from "./ContactForm.module.css";
 
 const budgetRanges = ["Not sure yet", "Under $5,000", "$5,000 - $15,000", "$15,000 - $50,000", "$50,000+"];
@@ -89,6 +90,13 @@ export function ContactForm({ serviceOptions }: { serviceOptions: readonly strin
   const [recaptchaSize, setRecaptchaSize] = useState<"normal" | "compact" | null>(null);
   const submissionInProgress = useRef(false);
   const recaptchaField = useRef<HTMLDivElement>(null);
+  const description = useRef<HTMLTextAreaElement>(null);
+
+  // A visitor coming from the homepage AI box finds their problem already written here.
+  useEffect(() => {
+    const problem = takeProblem();
+    if (problem && description.current && !description.current.value) description.current.value = problem;
+  }, []);
   const recaptchaContainer = useRef<HTMLDivElement>(null);
   const recaptchaToken = useRef("");
   const recaptchaWidgetId = useRef<number | null>(null);
@@ -325,6 +333,7 @@ export function ContactForm({ serviceOptions }: { serviceOptions: readonly strin
       <label className={`${styles.field} ${styles.full}`}>
         <span>What does your business need technology to do?</span>
         <textarea
+          ref={description}
           name="description"
           rows={7}
           required
