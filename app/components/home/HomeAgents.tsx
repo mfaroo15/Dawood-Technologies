@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowUpRight, Activity, FileText, MessageCircle, UserCheck } from "lucide-react";
 import { Reveal } from "@/app/components/sections/Reveal";
+import { AiPlanBox } from "./AiPlanBox";
 import styles from "./HomeAgents.module.css";
 
 const agents = [
@@ -22,10 +23,13 @@ export function HomeAgents() {
   return (
     <section className={styles.section} aria-labelledby="agents-title">
       <Reveal className={`container ${styles.inner}`}>
-        <div className={styles.intro}>
-          <p className={styles.kicker}>AI agents we deploy</p>
-          <h2 className={styles.heading} id="agents-title">Workers that never sleep.</h2>
-          <p className={styles.lead}>Built for your business, connected to your data, and run by our team.</p>
+        <div className={styles.top}>
+          <div className={styles.intro}>
+            <p className={styles.kicker}>AI agents we deploy</p>
+            <h2 className={styles.heading} id="agents-title">Workers that never sleep.</h2>
+            <p className={styles.lead}>AI agents built for your business, connected to your data, and run by our team. Describe a problem and get a plan in seconds.</p>
+          </div>
+          <div className={styles.planBox}><AiPlanBox /></div>
         </div>
         <ul className={styles.grid}>
           {agents.map(({ icon: Icon, name, text }) => (
