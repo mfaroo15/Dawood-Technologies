@@ -26,12 +26,12 @@ export default function Home() {
       <HeroVideo />
       <div className={styles.heroOverlay} aria-hidden="true" />
       <div className={`container ${styles.heroContent}`}>
-        <p className={`kicker ${styles.label}`}>Software · ERP · Cloud · AI</p>
+        <p className={`kicker ${styles.label}`}>AI · Automation · ERP · Cloud</p>
         <h1 className={styles.heroHeading} id="home-title">
           <span className={styles.heroLine}>Technology built around</span>{" "}
           <span className={styles.heroLine}>how businesses <span className="hero-word-rotator" aria-hidden="true"><span>operate.</span><span>connect.</span><span>scale.</span><span>evolve.</span></span><span className="visually-hidden">operate.</span></span>
         </h1>
-        <p className={styles.heroDescription}>We build websites, custom software, ERP systems and AI assistants, and run the cloud and IT behind them, for businesses worldwide.</p>
+        <p className={styles.heroDescription}>AI agents and automation that run your orders, sales and operations every day, connected to your data and managed by our team.</p>
         <div className={styles.actions} data-wa-avoid="children">
           <ButtonLink href="/services" variant="primary">Explore Our Services <ArrowUpRight size={17} aria-hidden="true" /></ButtonLink>
           <ButtonLink href="/company" variant="secondary">About Us <ArrowUpRight size={17} aria-hidden="true" /></ButtonLink>
