@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { ArrowUpRight } from "lucide-react";
 import { ButtonLink } from "@/app/components/ButtonLink";
-import { AiSpotlight } from "@/app/components/home/AiSpotlight";
 import { HomeAgents } from "@/app/components/home/HomeAgents";
 import { HomeExplore } from "@/app/components/home/HomeExplore";
 import { HomeIntegrations } from "@/app/components/home/HomeIntegrations";
@@ -16,8 +15,8 @@ import styles from "./home.module.css";
 const homeDescription = "Dawood Technologies provides IT consulting, software development, cloud infrastructure, enterprise networking, automation, and business technology solutions.";
 
 export const metadata: Metadata = {
-  ...createPageMetadata({ title: "Dawood Technologies | Digital Engineering & IT Services", description: homeDescription, path: "/" }),
-  title: { absolute: "Dawood Technologies | Digital Engineering & IT Services" },
+  ...createPageMetadata({ title: "Dawood Technologies | AI Agents & Automation for Businesses", description: homeDescription, path: "/" }),
+  title: { absolute: "Dawood Technologies | AI Agents & Automation for Businesses" },
 };
 
 export default function Home() {
@@ -28,8 +27,8 @@ export default function Home() {
       <div className={`container ${styles.heroContent}`}>
         <p className={`kicker ${styles.label}`}>AI · Automation · ERP · Cloud</p>
         <h1 className={styles.heroHeading} id="home-title">
-          <span className={styles.heroLine}>Technology built around</span>{" "}
-          <span className={styles.heroLine}>how businesses <span className="hero-word-rotator" aria-hidden="true"><span>operate.</span><span>connect.</span><span>scale.</span><span>evolve.</span></span><span className="visually-hidden">operate.</span></span>
+          <span className={styles.heroLine}>Your business,</span>{" "}
+          <span className={styles.heroLine}>run by <span className={styles.heroAccent}>AI agents.</span></span>
         </h1>
         <p className={styles.heroDescription}>AI agents and automation that run your orders, sales and operations every day, connected to your data and managed by our team.</p>
         <div className={styles.actions} data-wa-avoid="children">
@@ -39,16 +38,15 @@ export default function Home() {
       </div>
     </section>
 
+    <HomeAgents />
+
     <ClientTeams />
 
     <TechStrip />
 
-    <HomeAgents />
-
     <HomeServices />
     <HomeIntegrations />
 
-    <AiSpotlight />
     <HomeExplore />
 
     <CtaBand heading="Bring us the business challenge." text="Book a 30-minute call and leave with a clear next step for your project." />

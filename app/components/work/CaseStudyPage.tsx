@@ -18,7 +18,7 @@ export function caseStudyMetadata(study: CaseStudy) {
 
 // Shared layout for the business case studies. Uses only the facts in app/data/case-studies.
 export function CaseStudyPage({ study }: { study: CaseStudy }) {
-  const breadcrumb = [{ name: "Home", path: "/" }, { name: "Solutions", path: "/work" }, { name: study.title, path: `/work/${study.slug}` }] as const;
+  const breadcrumb = [{ name: "Home", path: "/" }, { name: "Live Work", path: "/work" }, { name: study.title, path: `/work/${study.slug}` }] as const;
   return (
     <main id="main-content">
       <BreadcrumbStructuredData items={[...breadcrumb]} />

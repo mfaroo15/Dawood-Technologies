@@ -15,7 +15,7 @@ export const metadata = createPageMetadata({
   path: "/work/psx-sharia-alerts",
 });
 
-const breadcrumb = [{ name: "Home", path: "/" }, { name: "Solutions", path: "/work" }, { name: psx.name, path: "/work/psx-sharia-alerts" }] as const;
+const breadcrumb = [{ name: "Home", path: "/" }, { name: "Live Work", path: "/work" }, { name: psx.name, path: "/work/psx-sharia-alerts" }] as const;
 
 export default function PsxShariaAlertsPage() {
   return (

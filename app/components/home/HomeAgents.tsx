@@ -21,7 +21,7 @@ const live = [
 
 export function HomeAgents() {
   return (
-    <section className={styles.section} aria-labelledby="agents-title">
+    <section className={styles.section} id="ai-planner" aria-labelledby="agents-title">
       <Reveal className={`container ${styles.inner}`}>
         <div className={styles.top}>
           <div className={styles.intro}>

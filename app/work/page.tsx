@@ -17,7 +17,7 @@ export const metadata = createPageMetadata({
   path: "/work",
 });
 
-const breadcrumb = [{ name: "Home", path: "/" }, { name: "Solutions", path: "/work" }] as const;
+const breadcrumb = [{ name: "Home", path: "/" }, { name: "Live Work", path: "/work" }] as const;
 
 export default function WorkPage() {
   return (

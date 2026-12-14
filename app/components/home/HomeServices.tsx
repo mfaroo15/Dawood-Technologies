@@ -25,7 +25,7 @@ export function HomeServices() {
       <Reveal className="container">
         <ServiceExplorer services={services} defaultSlug={defaultSlug}>
           <p className={typography.kicker}>What we do</p>
-          <h2 className={typography.heading} id="home-services-title">Everything your business runs on, from one team.</h2>
+          <h2 className={typography.heading} id="home-services-title">The systems your AI agents run on.</h2>
           <p className={`${typography.intro} ${styles.intro}`}>From the first website to the systems behind daily operations, one team designs, builds and supports it.</p>
           <ButtonLink href="/contact" variant="primary">Talk to an expert <ArrowUpRight size={17} aria-hidden="true" /></ButtonLink>
         </ServiceExplorer>

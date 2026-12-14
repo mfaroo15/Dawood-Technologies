@@ -23,6 +23,7 @@
 .hero .heroHeading { color: #fff; }
 /* Overlapping grid items reserve the longest word's width throughout the cycle. */
 .hero :global(.hero-word-rotator) { display: inline-grid; vertical-align: bottom; white-space: nowrap; color: #8cc8ff; }
+.heroAccent { color: #8cc8ff; white-space: nowrap; }
 .hero .heroDescription { color: #fff; }
 .hero .label, .hero .heroHeading, .hero .heroDescription { text-shadow: 0 1px 2px rgba(0, 0, 0, .5), 0 0 18px rgba(0, 0, 0, .45); }
 .hero :global(.button-primary) { background: #1268e8; border-color: #1268e8; }

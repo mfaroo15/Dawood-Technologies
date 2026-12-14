@@ -8,7 +8,7 @@ import styles from "./Footer.module.css";
 
 const companyLinks = [
   { href: "/company", label: "About Us" },
-  { href: "/work", label: "Solutions" },
+  { href: "/work", label: "Live Work" },
   { href: "/careers", label: "Careers" },
   { href: "/contact", label: "Contact" },
 ];

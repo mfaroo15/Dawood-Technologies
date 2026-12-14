@@ -15,7 +15,8 @@ export function MobileNavigation({ pathname, onNavigate }: MobileNavigationProps
             {item.label}
           </Link>
         ))}
-        <Link className="mobile-contact" href="/contact" onClick={onNavigate}>Contact Us</Link>
+        <Link className="mobile-contact" href="/#ai-planner" onClick={onNavigate}>Get your AI plan</Link>
+        <Link href="/contact" onClick={onNavigate}>Contact Us</Link>
       </nav>
     </div>
   );

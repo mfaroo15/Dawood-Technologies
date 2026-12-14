@@ -82,8 +82,8 @@ export function Header() {
           ))}
         </nav>
 
-        <Link className="header-cta" href="/contact">
-          Contact Us
+        <Link className="header-cta" href="/#ai-planner">
+          Get your AI plan
         </Link>
 
         <button

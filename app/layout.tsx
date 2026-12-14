@@ -7,8 +7,8 @@ import "./globals.css";
 import { contactEmail, contactPhone, foundingYear, linkedInUrl, siteUrl } from "@/app/data/site";
 import { shareImage } from "@/app/lib/metadata";
 
-const siteTitle = "Dawood Technologies | Digital Engineering & IT Services";
-const siteDescription = "Business applications, enterprise integrations, cloud infrastructure, data, AI automation and ongoing technology operations.";
+const siteTitle = "Dawood Technologies | AI Agents & Automation for Businesses";
+const siteDescription = "AI agents and automation for your orders, sales and operations, plus the ERP, CRM, apps and cloud they run on, built and run by our team.";
 
 // Favicons come from the file conventions in this folder: favicon.ico, icon.png, icon.svg and apple-icon.png.
 export const metadata: Metadata = {
@@ -47,7 +47,7 @@ const structuredData = {
       alternateName: "Dawood Tech",
       url: `${siteUrl}/`,
       logo: { "@type": "ImageObject", url: `${siteUrl}/logo-square.png`, width: 512, height: 512 },
-      description: "Dawood Technologies designs, builds and runs business systems: websites, CRM, ERP, cloud and AI, with remote teams in Karachi and Dubai.",
+      description: "Dawood Technologies builds and runs AI agents, automation and the business systems behind them: ERP, CRM, apps, websites and cloud, with remote teams in Karachi and Dubai.",
       areaServed: "Worldwide",
       telephone: contactPhone.schema,
       email: contactEmail,
