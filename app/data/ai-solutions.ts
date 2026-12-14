@@ -1,6 +1,6 @@
 export const aiSolutionsMetadata = {
-  title: "Artificial Intelligence | Dawood Technologies",
-  description: "Artificial Intelligence services from Dawood Technologies: AI assistants, chatbots and workflow automation connected to your own data, with people in charge.",
+  title: "AI Agents & Automation for Businesses | Dawood Technologies",
+  description: "AI agents that take orders, prepare quotations, follow up leads and watch your operations, connected to WhatsApp and your systems. Get a free AI plan in seconds.",
   path: "/services/ai-automation",
 } as const;
 

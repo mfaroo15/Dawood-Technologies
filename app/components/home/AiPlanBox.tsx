@@ -3,7 +3,7 @@
 import type { FormEvent, KeyboardEvent } from "react";
 import { useEffect, useId, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { ArrowUp, BarChart3, Boxes, FileText, Megaphone, MessageCircle, Sparkles, Wallet, type LucideIcon } from "lucide-react";
+import { ArrowUp, BarChart3, MessageSquareText, Boxes, FileText, Megaphone, MessageCircle, Sparkles, Wallet, type LucideIcon } from "lucide-react";
 import { saveProblem } from "@/app/lib/ai-problem";
 import styles from "./AiPlanBox.module.css";
 
@@ -16,6 +16,16 @@ const problems: { icon: LucideIcon; label: string; text: string }[] = [
   { icon: Megaphone, label: "Leads from ads", text: "We get leads from Facebook and Instagram ads but our sales team forgets to follow up." },
   { icon: BarChart3, label: "Owner's daily report", text: "As the owner I have no live view of sales, cash and expenses across our branches." },
 ];
+
+/** Other parts of the page (agent cards) can ask the planner a question: dispatch this event with the text. */
+export const askEvent = "dt:ask-ai-planner";
+const whatsappNumber = "923323132729";
+
+function whatsappLink(problem: string, steps: string[]) {
+  const plan = steps.length ? `\n\nThe AI plan I got:\n${steps.map((step, index) => `${index + 1}. ${step}`).join("\n")}` : "";
+  const text = `Hi Dawood Technologies, I used the AI planner on your website.\n\nMy problem: ${problem}${plan}\n\nCan we discuss this?`;
+  return `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(text)}`;
+}
 
 const thinking = ["Reading your problem…", "Matching the right AI agents…", "Writing your plan…"];
 
@@ -62,6 +72,18 @@ export function AiPlanBox() {
     return () => window.clearInterval(timer);
   }, [reply]);
 
+  // Questions sent from elsewhere on the page, for example "Get a plan for this agent".
+  useEffect(() => {
+    const onAsk = (event: Event) => {
+      const text = (event as CustomEvent<string>).detail;
+      if (typeof text !== "string") return;
+      (document.getElementById("ai-planner") ?? input.current?.closest("[data-ai-planner]"))?.scrollIntoView({ behavior: "smooth", block: "start" });
+      void ask(text);
+    };
+    window.addEventListener(askEvent, onAsk);
+    return () => window.removeEventListener(askEvent, onAsk);
+  });
+
   async function ask(text: string, website = "") {
     if (text.length < 10) { setError("Describe your problem in a sentence or two."); input.current?.focus(); return; }
     setError("");
@@ -102,7 +124,7 @@ export function AiPlanBox() {
   const busy = reply?.kind === "loading";
 
   return (
-    <div className={styles.frame}>
+    <div className={styles.frame} data-ai-planner>
       <div className={styles.box}>
         <div className={styles.head}>
           <span className={styles.avatar} aria-hidden="true"><Sparkles size={18} /></span>
@@ -145,7 +167,8 @@ export function AiPlanBox() {
                   {reply.steps.map((step, index) => <li key={step} className={index < shown ? styles.stepIn : styles.stepWait}>{step}</li>)}
                 </ol>
                 <div className={styles.actions}>
-                  <button type="button" className={styles.book} onClick={toContact}>Book a 20-min call</button>
+                  <button type="button" className={styles.book} onClick={toContact}>Book a 30-minute call</button>
+                  <a className={styles.whatsapp} href={whatsappLink(asked, reply.steps)} target="_blank" rel="noopener noreferrer"><MessageSquareText aria-hidden="true" size={16} /> Discuss on WhatsApp<span className="visually-hidden"> (opens WhatsApp)</span></a>
                   <button type="button" className={styles.again} onClick={() => { setReply(null); input.current?.focus(); }}>Ask another</button>
                 </div>
                 <p className={styles.note}>AI-generated starting point. We confirm the details with you.</p>
@@ -159,6 +182,7 @@ export function AiPlanBox() {
                 <p className={styles.botText}>{reply.kind === "message" ? reply.text : "I'm busy right now. Send your problem to our team and they'll reply personally."}</p>
                 <div className={styles.actions}>
                   <button type="button" className={styles.book} onClick={toContact}>Send it to our team</button>
+                  <a className={styles.whatsapp} href={whatsappLink(asked, [])} target="_blank" rel="noopener noreferrer"><MessageSquareText aria-hidden="true" size={16} /> Send on WhatsApp<span className="visually-hidden"> (opens WhatsApp)</span></a>
                   <button type="button" className={styles.again} onClick={() => setReply(null)}>Try again</button>
                 </div>
               </div>

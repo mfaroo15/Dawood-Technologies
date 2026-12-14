@@ -1,5 +1,8 @@
 import Link from "next/link";
 import { ArrowRight, Bot, ChartColumn, Compass, LifeBuoy, Plug, ShieldCheck, Sparkles, Workflow } from "lucide-react";
+import { AgentCards } from "@/app/components/ai/AgentCards";
+import { AiPlannerSection } from "@/app/components/ai/AiPlannerSection";
+import lead from "@/app/components/ai/LeadBlocks.module.css";
 import { BreadcrumbStructuredData } from "@/app/components/BreadcrumbStructuredData";
 import { PlatformLogos } from "@/app/components/PlatformLogos";
 import { CtaBand } from "@/app/components/sections/CtaBand";
@@ -27,9 +30,18 @@ const relatedServices = [
   { label: "Managed Technology", href: "/services/managed-technology" },
 ];
 
-const breadcrumb = [{ name: "Home", path: "/" }, { name: "Artificial Intelligence", path: "/services/ai-automation" }] as const;
+const breadcrumb = [{ name: "Home", path: "/" }, { name: "AI Agents", path: "/services/ai-automation" }] as const;
+
+const howItWorks = [
+  { title: "Tell us the problem", text: "Describe it to our AI planner or on a call. We map where an agent saves the most time." },
+  { title: "We build and connect", text: "We build the agent around your process and connect it to WhatsApp, your system and your data." },
+  { title: "We run and improve it", text: "We monitor it every day, fix issues and improve it each month as your business grows." },
+];
 
 const pills = [
+  { id: "agents", label: "AI agents" },
+  { id: "ai-planner", label: "Free AI plan" },
+  { id: "how-it-works", label: "How it works" },
   { id: "capabilities", label: "Capabilities" },
   { id: "use-cases", label: "Use cases" },
   { id: "applications", label: "Applications" },
@@ -45,12 +57,51 @@ export function AiSolutionsPage() {
       <BreadcrumbStructuredData items={[...breadcrumb]} />
       <PageHero
         breadcrumb={breadcrumb}
-        eyebrow="Artificial Intelligence"
-        title="AI that works with your business."
-        lead="We find where AI improves real workflows, then build and integrate it into your existing systems."
+        eyebrow="AI agents"
+        title="AI agents for the work your team repeats every day."
+        lead="We build AI agents that take orders, prepare quotations, follow up leads and watch your operations, connected to your WhatsApp, systems and data, then run them for you."
         pills={pills}
-        buttons={[{ label: "Book an AI consultation", href: "/contact" }]}
+        buttons={[{ label: "Get your free AI plan", href: "#ai-planner" }, { label: "Book a 30-minute call", href: "/contact", variant: "secondary" }]}
       />
+
+      <section id="agents" className={typography.lightSection} aria-labelledby="ai-agents-title">
+        <Reveal className="container">
+          <p className={typography.kicker}>AI agents we build</p>
+          <h2 className={typography.heading} id="ai-agents-title">Pick an agent. Get a plan for your business.</h2>
+          <p className={typography.intro}>Each agent is built around your own process. Tap one to see how it would work for you.</p>
+          <AgentCards />
+        </Reveal>
+      </section>
+
+      <AiPlannerSection tinted heading="Describe your problem. Get your AI plan." lead="Type it in your own words, or tap an agent above. The planner answers in seconds, and our team takes it from there." />
+
+      <section id="how-it-works" className={typography.lightSection} aria-labelledby="ai-how-title">
+        <Reveal className="container">
+          <p className={typography.kicker}>How it works</p>
+          <h2 className={typography.heading} id="ai-how-title">From problem to working agent in three steps.</h2>
+          <ol className={lead.steps}>
+            {howItWorks.map((step) => (
+              <li key={step.title} className={lead.step}>
+                <h3 className={lead.stepTitle}>{step.title}</h3>
+                <p className={lead.stepText}>{step.text}</p>
+              </li>
+            ))}
+          </ol>
+          <div className={lead.managed}>
+            <div>
+              <h3 className={lead.managedTitle}>Managed AI, every month</h3>
+              <p className={lead.managedText}>You use the agent. We keep it running and make it better.</p>
+              <ul className={lead.managedList}>
+                <li>Daily monitoring</li>
+                <li>Fixes and updates</li>
+                <li>Monthly improvements</li>
+                <li>One team to call</li>
+              </ul>
+            </div>
+            <Link className={lead.groupCta} href="/contact">Ask about managed AI <ArrowRight aria-hidden="true" size={16} /></Link>
+          </div>
+        </Reveal>
+      </section>
 
       <section id="capabilities" className={typography.lightSection} aria-labelledby="ai-scope-title">
         <Reveal className="container">
@@ -118,7 +169,7 @@ export function AiSolutionsPage() {
         </Reveal>
       </section>
 
-      <CtaBand heading="Explore what AI can do for your business." text={aiService.ctaText} button={{ label: "Book an AI consultation", href: "/contact" }} />
+      <CtaBand heading="Start with one agent." text="Book a 30-minute call. We'll show you where an AI agent saves your team the most time." button={{ label: "Book a 30-minute call", href: "/contact" }} />
     </main>
   );
 }

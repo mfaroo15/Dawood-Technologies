@@ -8,6 +8,8 @@ export type CaseStudy = {
   title: string;
   text: string;
   chips: string[];
+  /** "What it runs": the day-to-day work the system now handles. Kept factual. */
+  runs: string;
   /** Listed under "What we built" on the case study page. */
   built: string[];
   visual: "blue" | "green" | "store";
@@ -33,6 +35,7 @@ export const caseStudies: CaseStudy[] = [
     title: "Shopify online store for Sitaray, a Karachi clothing brand",
     text: "We designed and built Sitaray's online store on Shopify: a custom theme with an editorial look, shop-by-shade collections, product pages with sizes, and a checkout set up for cash on delivery, bank transfer and QR payments.",
     chips: ["Shopify", "Custom theme", "E-commerce", "Responsive", "Payments setup"],
+    runs: "Online orders, COD, bank transfer and QR payments, delivery and exchanges, 24/7",
     built: ["Custom Shopify theme", "Homepage and lookbook", "Shop by shade", "Collections", "Product pages with sizes", "Custom orders page", "Cart and checkout", "COD, bank transfer and QR", "Delivery and exchange settings", "Store handover and admin setup"],
     visual: "store",
     status: "Live at shopsitaray.com",
@@ -54,6 +57,7 @@ export const caseStudies: CaseStudy[] = [
     title: "ERP, CRM and website for an RCC pipe manufacturer",
     text: "We built the company's website and the systems that run its day-to-day operations: products, inventory, customer records and enquiry handling, all in one place.",
     chips: ["Website", "ERP", "CRM", "Inventory", "Enquiry management"],
+    runs: "Orders, stock, customer records and enquiries, tracked in one system every day",
     built: ["Website", "ERP", "CRM", "Products", "Inventory", "Customer records", "Enquiry management"],
     visual: "blue",
     metaTitle: "RCC Pipe Manufacturer Case Study",
@@ -65,6 +69,7 @@ export const caseStudies: CaseStudy[] = [
     title: "Website and operations system for an agricultural commodities trader",
     text: "A public website plus an internal system to manage products, stock, customer accounts, enquiries and records, all in one place.",
     chips: ["Website", "ERP", "CRM", "Inventory", "Records"],
+    runs: "Products, stock, customer accounts and records in one system, every day",
     built: ["Website", "ERP", "CRM", "Products", "Stock", "Customer accounts", "Enquiries", "Records"],
     visual: "green",
     metaTitle: "Commodities Trader Case Study",

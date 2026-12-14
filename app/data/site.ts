@@ -36,7 +36,7 @@ export const capabilities = [
     industries: ["FinTech", "HealthTech", "Retail & E-commerce", "Construction & Infrastructure"],
   },
   {
-    code: "02", slug: "ai-automation", title: "Artificial Intelligence", listedUnderServices: false,
+    code: "02", slug: "ai-automation", title: "AI Agents & Automation", listedUnderServices: false,
     tagline: "AI agents, chatbots and automation for your website, WhatsApp and internal systems.",
     summary: "AI assistants, chatbots and workflow automation connected to your own data and systems, with clear controls and people kept in charge of the decisions.",
     introduction: "We identify repeatable workflows, evaluate where AI or automation is appropriate, and build the applications, integrations and controls required for production use.",

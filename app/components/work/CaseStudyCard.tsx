@@ -13,6 +13,7 @@ export function CaseStudyCard({ study }: { study: CaseStudy }) {
         <p className={styles.label}>{study.label}</p>
         <h3 className={styles.title}>{study.title}</h3>
         <p className={styles.text}>{study.text}</p>
+        <p className={styles.runs}><span className={styles.runsLabel}>What it runs:</span> {study.runs}</p>
         <Chips items={study.chips} />
         <div className={styles.footer}>
           <StatusLine>{study.status ?? caseStudyStatus}</StatusLine>

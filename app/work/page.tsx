@@ -4,6 +4,7 @@ import { CtaBand } from "@/app/components/sections/CtaBand";
 import { PageHero } from "@/app/components/sections/PageHero";
 import { Reveal } from "@/app/components/sections/Reveal";
 import typography from "@/app/components/sections/typography.module.css";
+import { AiPlannerSection } from "@/app/components/ai/AiPlannerSection";
 import { BuiltByUs } from "@/app/components/work/BuiltByUs";
 import { CaseStudyCard } from "@/app/components/work/CaseStudyCard";
 import { caseStudies, caseStudyGridNote } from "@/app/data/case-studies";
@@ -28,7 +29,7 @@ export default function WorkPage() {
         eyebrow="Our work"
         title="Systems that run real businesses."
         lead="E-commerce, websites, ERP and CRM we have designed, built and continue to operate."
-        pills={[{ id: "case-studies", label: "Case studies" }, { id: "built-by-us", label: "Built by us" }]}
+        pills={[{ id: "case-studies", label: "Case studies" }, { id: "ai-planner", label: "Free AI plan" }, { id: "built-by-us", label: "Built by us" }]}
       />
 
       <section className={styles.caseStudies} id="case-studies" aria-labelledby="case-studies-title">
@@ -40,6 +41,8 @@ export default function WorkPage() {
           <p className={styles.caseNote}>{caseStudyGridNote}</p>
         </Reveal>
       </section>
+
+      <AiPlannerSection tinted kicker="Want one like these?" heading="Tell us your problem. Get the plan." lead="Describe what slows your business down. Our AI planner suggests a solution in seconds, and our team takes it from there." />
 
       <BuiltByUs />
 
