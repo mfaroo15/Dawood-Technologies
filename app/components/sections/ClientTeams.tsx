@@ -4,7 +4,6 @@ import styles from "./ClientTeams.module.css";
 
 // Client names are text wordmarks in the site's heading font. Sitaray shows its own mark (we designed its store).
 const clients = [
-  { name: "Yay Nuts", sector: "Snack e‑commerce brand", city: "New York", tone: "yayNuts", logo: false },
   { name: "Synergico", sector: "Energy and petroleum", city: "Karachi", tone: "synergico", logo: false },
   { name: "National Foods", sector: "Food manufacturer", city: "Karachi", tone: "nationalFoods", logo: false },
   { name: "Sitaray", sector: "Fashion e‑commerce brand", city: "Karachi", tone: "sitaray", logo: true },
@@ -50,7 +49,7 @@ export function ClientTeams({ variant = "full" }: { variant?: "full" | "compact"
       <div className={`container ${styles.layout}`}>
         <div className={styles.intro}>
           <p className={styles.eyebrow}>Teams we&apos;ve worked with</p>
-          <h2 className={styles.heading} id="client-teams-title">Trusted by teams from New York to Karachi.</h2>
+          <h2 className={styles.heading} id="client-teams-title">Trusted by teams across Karachi.</h2>
           <p className={styles.text}>Web development, user experience and internal management systems for brands that run at scale.</p>
         </div>
         <ClientPanel />
